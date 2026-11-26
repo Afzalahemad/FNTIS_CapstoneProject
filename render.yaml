@@ -29,4 +29,3 @@ databases:
     plan: free
     region: oregon
     databaseName: netpulse_db
-    user: postgres

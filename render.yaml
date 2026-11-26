@@ -1,0 +1,32 @@
+services:
+  # NetPulse Full-Capture Security Analytics Web Service (FastAPI + Integrated React Console)
+  - type: web
+    name: fntis-security-platform
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_V1_STR
+        value: /api
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fntis-db
+          property: connectionString
+      - key: MAX_UPLOAD_SIZE_MB
+        value: 100
+
+databases:
+  # Free PostgreSQL Database Instance on Render
+  - name: fntis-db
+    plan: free
+    region: oregon
+    databaseName: netpulse_db
+    user: postgres
